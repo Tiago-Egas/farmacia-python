@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "cliente": 1,
+        "medicamento": 1,
+        "quantidade": 2,
+        "valor_total": 20.0,
+        "data": "2026-12-20T10:52:47.529349",
+        "devolvida": false
+    }
+]

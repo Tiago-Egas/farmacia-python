@@ -1,0 +1,30 @@
+# Regras do Projeto - Farmácia CRUD
+
+## Stack e Arquitetura
+- **Linguagem/Framework:** Python 3.x + FastAPI (backend REST API)
+- **Banco de dados:** PostgreSQL com SQLAlchemy ORM
+- **Gerenciador de pacotes:** pip (requirements.txt)
+- **Estrutura principal:** `api.py` (endpoints), `src/` (módulos: models, database, medicamento, cliente, funcionario, vendas, data_manager, erros)
+
+## Estilo e Comportamento
+- Responda sempre em português do Brasil, de forma direta e sem rodeios.
+- Ao editar código, altere APENAS o necessário para resolver a tarefa pedida. Não refatore código não relacionado sem permissão.
+- Mantenha o padrão de nomes, tipagem e formatação já existente no projeto.
+- Nunca instale novas dependências ou bibliotecas sem perguntar antes.
+
+## Economia de Contexto (Local LLM)
+- Não reescreva arquivos inteiros se apenas uma função mudou; mostre ou edite apenas o trecho alterado.
+- Se faltar alguma informação ou regra de negócio, pergunte antes de assumir.
+- Não gere explicações longas ou introduções desnecessárias a menos que seja pedido.
+
+## Regras Específicas de Código
+- **API:** Endpoints em `api.py` devem seguir padrão REST (GET/POST/PUT/DELETE).
+- **Validação:** Use Pydantic schemas para validação de entrada nos endpoints.
+- **Lógica de Negócio:** Mantida separada em arquivos dedicados dentro de `src/`.
+- **Exceções:** Use classes customizadas em `src/erros.py` para erros de domínio.
+- **Base de Dados:** Não use `Base.metadata.create_all()` sem migrations via Alembic (quando implementado).
+- **CORS:** Configure apenas as origens necessárias na documentação da API.
+
+## Documentação
+- Atualize README.md com mudanças significativas.
+- Adicione docstrings para novas funções e métodos públicos.

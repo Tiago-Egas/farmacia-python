@@ -1,0 +1,29 @@
+name: farmacia
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: farmacia-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-farmacia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-farmacia}
+      POSTGRES_DB: ${POSTGRES_DB:-farmacia}
+    ports:
+      - "5432:5432"
+    volumes:
+      - farmacia_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - interna
+
+networks:
+  interna:
+    name: farmacia_interna
+
+volumes:
+  farmacia_pg:
+    name: farmacia_pg
