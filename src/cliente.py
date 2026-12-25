@@ -10,6 +10,7 @@ def _para_dict(cliente: ClienteModel) -> dict:
     return {
         "id": cliente.id,
         "nome": cliente.nome,
+        "cpf": getattr(cliente, 'cpf', None),
         "telefone": cliente.telefone,
         "email": cliente.email,
     }
@@ -36,27 +37,39 @@ class Cliente:
             output += "---------------------------\n"
         return output
 
-    def adicionar(self, nome: str, telefone: str, email: str) -> str:
+    def adicionar(self, nome: str, cpf: str, telefone: str, email: str) -> str:
         """Adiciona um novo cliente."""
         nome = (nome or "").strip()
+        cpf = (cpf or "").strip()
         telefone = (telefone or "").strip()
         if not nome:
             raise ErroValidacao("O nome do cliente é obrigatório.")
+        if not cpf:
+            raise ErroValidacao("O CPF do cliente é obrigatório.")
         if not telefone:
             raise ErroValidacao("O telefone do cliente é obrigatório.")
-
+        # Validação: apenas números, 11 dígitos
+        if not (cpf.isdigit() and len(cpf) == 11):
+            raise ErroValidacao("CPF deve conter exatamente 11 números, sem pontos ou traços.")
         with sessao() as banco:
-            novo = ClienteModel(nome=nome, telefone=telefone, email=(email or "").strip() or None)
+            if banco.query(ClienteModel).filter_by(cpf=cpf).first():
+                from src.erros import CpfDuplicadoErro
+                raise CpfDuplicadoErro("CPF já cadastrado para outro cliente.")
+            novo = ClienteModel(nome=nome, cpf=cpf, telefone=telefone, email=(email or "").strip() or None)
             banco.add(novo)
             banco.flush()
             return f"Cliente '{nome}' cadastrado com sucesso! ID: {novo.id}"
 
-    def atualizar(self, id_atualizar: int, novo_nome=None, novo_telefone=None, novo_email=None) -> str:
+    def atualizar(self, id_atualizar: int, novo_nome=None, novo_cpf=None, novo_telefone=None, novo_email=None) -> str:
         """Atualiza informações de um cliente."""
         if novo_nome is not None:
             novo_nome = novo_nome.strip()
             if not novo_nome:
                 raise ErroValidacao("O nome do cliente é obrigatório.")
+        if novo_cpf is not None:
+            novo_cpf = novo_cpf.strip()
+            if not (novo_cpf.isdigit() and len(novo_cpf) == 11):
+                raise ErroValidacao("CPF deve conter exatamente 11 números, sem pontos ou traços.")
         if novo_telefone is not None:
             novo_telefone = novo_telefone.strip()
             if not novo_telefone:
@@ -68,6 +81,12 @@ class Cliente:
                 raise NaoEncontrado(f"Cliente com ID {id_atualizar} não encontrado.")
             if novo_nome is not None:
                 client.nome = novo_nome
+            if novo_cpf is not None:
+                # Verifica unicidade
+                if banco.query(ClienteModel).filter(ClienteModel.cpf == novo_cpf, ClienteModel.id != id_atualizar).first():
+                    from src.erros import CpfDuplicadoErro
+                    raise CpfDuplicadoErro("CPF já cadastrado para outro cliente.")
+                client.cpf = novo_cpf
             if novo_telefone is not None:
                 client.telefone = novo_telefone
             if novo_email is not None:

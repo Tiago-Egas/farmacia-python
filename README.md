@@ -1,5 +1,7 @@
 # farmacia-python
 
+**Versão atual: v0.4.0**
+
 Sistema de Farmácia em Python utilizando FastAPI, SQLAlchemy e PostgreSQL.
 
 ## Stack Utilizada
@@ -11,6 +13,12 @@ Sistema de Farmácia em Python utilizando FastAPI, SQLAlchemy e PostgreSQL.
 - **Gerenciador de Pacotes:** pip (requirements.txt)
 
 ## Como Rodar o Projeto
+
+### Novidades v0.4.0
+- Campo `cpf` (apenas números, único) para clientes
+- Campo `validade` obrigatório para medicamentos
+- Validações reforçadas de negócio
+- Migrations Alembic e Docker Compose completos
 
 1. **Clone o repositório:**
    ```bash
@@ -32,18 +40,23 @@ Sistema de Farmácia em Python utilizando FastAPI, SQLAlchemy e PostgreSQL.
 
 4. **Configure as variáveis de ambiente:**
    - Crie um arquivo `.env` com as configurações do banco de dados, exemplo:
-     ```
-     DATABASE_URL=postgresql://usuario:senha@localhost:5432/farmacia
-     ```
+   ```
+   DATABASE_URL=postgresql+psycopg://farmacia_user:senha123@db:5432/farmacia
+   ```
 
-5. **Execute as migrations (quando implementado):**
+5. **Execute as migrations:**
    ```bash
    alembic upgrade head
    ```
 
-6. **Inicie a API:**
+6. **Inicie tudo via Docker Compose:**
    ```bash
-   uvicorn api:app --reload
+   docker compose up -d
+   ```
+
+   Ou, para rodar localmente:
+   ```bash
+   uvicorn src.api:app --reload
    ```
 
 Acesse a documentação automática em: [http://localhost:8000/docs](http://localhost:8000/docs)

@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: farmacia_db
+    environment:
+      POSTGRES_DB: farmacia
+      POSTGRES_USER: farmacia_user
+      POSTGRES_PASSWORD: senha123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U farmacia_user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: farmacia_backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://farmacia_user:senha123@db:5432/farmacia
+      # Adicione outras variáveis de ambiente necessárias aqui
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  pgdata:

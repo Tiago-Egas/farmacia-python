@@ -190,6 +190,6 @@ farmacia/
 
 ---
 
-**Última atualização:** 2025-12-25  
-**Versão do sistema:** v0.3.0 - API REST + PostgreSQL  
+**Última atualização:** 2026-12-25  
+**Versão do sistema:** v0.4.0 - API REST + PostgreSQL + Migrations + Docker Compose  
 **Próxima versão alvo:** v1.0.0 - Frontend web integrado  
